@@ -26,6 +26,10 @@ purchasing decisions from them, and I'm drawn to analytics that supports people 
 
 ### Projects
 
+[datacenter-waste-heat-sweden](https://github.com/Boiler82/datacenter-waste-heat-sweden): how much of a data center's waste heat a town can use
+
+A data center is planned in Hässleholm, and connecting its heat to district heating sounds like an easy win. I built a daily model on 16 years of SMHI temperatures (5,844 days) and public energy statistics to test it. Less than a tenth of the heat can be used, because the town needs it in winter and the waste plant already covers summer. My first model used monthly averages and said 28 MW; feedback from Falu Energi & Vatten on how real heat pumps run moved me to daily data and minimum-load rules, and one 28 MW unit turned out to deliver less heat than a 15 MW one. At today's energy tax the heat pump costs about 41 SEK more per MWh than the wood chips it replaces. Built as my final project at Hyper Island and shared with the local energy company.
+
 [lastfm-pipeline](https://github.com/Boiler82/lastfm-pipeline): end-to-end data pipeline
 
 From the Last.fm API through Python, Snowflake and dbt to Data Studio, running every day on GitHub Actions. Built as the final project for Hyper Island's Data Engineering course on Airflow in Docker, then migrated to the cloud so it no longer depends on my laptop. dbt models parse nested JSON, deduplicate with `ROW_NUMBER()`, and use `LAG()` to find day-over-day chart position drops, checked by 15 automated tests. Snowflake access uses key-pair authentication and least-privilege roles, including a read-only user for the dashboard. [dbt docs & lineage graph](https://boiler82.github.io/lastfm-pipeline/)
